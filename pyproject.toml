@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "instagram-test-framework"
+version = "0.1.0"
+description = "Instagram test automation framework"
+authors = ["Olek <o.pylkevych@gmail.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+selenium = "^4.36.0"
+pytest = "^8.4.2"
+pytest-html = "^4.1.1"
+allure-pytest = "^2.15.0"
+python-dotenv = "^1.1.1"
+
+[tool.pytest.ini_options]
+# Test discovery patterns
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+
+# Output options
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--alluredir=allure-results",
+    "--clean-alluredir"
+]
+
+# Markers
+markers = [
+    "unauthenticated: Tests for unauthenticated users",
+    "authenticated: Tests for authenticated users",
+    "smoke: Smoke tests",
+    "regression: Regression tests"
+]
+
+# Logging
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+
+# Test paths
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
